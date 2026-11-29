@@ -1,6 +1,7 @@
 <%
   // Bloco de vídeos do portfólio (carrossel vertical + grade horizontal).
-  // Opções em proposal.portfolio: afterBudget, tag, heading, desc, verticalTitle, horizontalTitle, link{url,label,title,text,tag}
+  // Opções em proposal.portfolio: afterBudget, layout ("palco" = palco 3D + player com lista, como em /videos),
+  // tag, heading, desc, verticalTitle, horizontalTitle, link{url,label,title,text,tag}
   const _pf = proposal.portfolio || {};
 %>
     <div class="port-section reveal">
@@ -13,6 +14,9 @@
       </div>
       <% } %>
 
+      <% if (_pf.layout === 'palco') { %>
+      <%- include('serie-videos-palco', { _pf }) %>
+      <% } else { %>
       <div class="av-block">
         <div class="av-block-title"><h4><%= _pf.verticalTitle || 'Para redes sociais' %></h4></div>
         <div class="v-carousel">
@@ -27,6 +31,7 @@
         <div class="h-grid" id="h-grid"></div>
         <button type="button" class="h-more" id="h-more" hidden><span>Ver mais vídeos</span> ↓</button>
       </div>
+      <% } %>
 
       <% if (_pf.link) { %>
       <div class="pl-banner pf-banner">

@@ -217,7 +217,8 @@ A lista fica em `videos.json` (raiz) e é usada pelas propostas `serie` e pela p
 - `"videosOnly": [...]` mostra só esses vídeos, nessa ordem (seleção curta para o cliente).
 - Na proposta, os horizontais mostram 5 e o resto fica no "Ver mais".
 - `"portfolio": { "afterBudget": true, "title", "desc", "verticalTitle", "horizontalTitle", "link": { "url", "label", "title", "text" } }` sobe os vídeos para logo depois do orçamento e mostra um banner com botão para o portfólio completo (`/videos`). `"hidePhotos": true` tira a fotografia. Os números das seções se ajustam sozinhos.
-- O bloco de vídeos fica em `views/partials/serie-videos.ejs`.
+- `"portfolio": { "layout": "palco" }` troca o carrossel e a grade pelos blocos da página `/videos`: verticais num palco 3D (setas, swipe, contador) e horizontais num player grande com a lista ao lado. Usado na `formatura-abc`.
+- O bloco de vídeos fica em `views/partials/serie-videos.ejs` (layout palco em `views/partials/serie-videos-palco.ejs`; o JS fica no bloco "PALCO" de `proposal-serie.ejs`).
 - O `Dockerfile` copia `videos.json`; sem ele a lista não vai para produção.
 
 ---

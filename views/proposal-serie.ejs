@@ -1164,8 +1164,11 @@
     obs.unobserve(e.target);
     activateCard(e.target);
   }), {root, rootMargin: margin});
-  const coverObsV = lazyCover(vTrack, '0px 1200px');
-  const coverObsH = lazyCover(null, '600px 0px');
+  let updateArrows = ()=>{};
+  // Layout "palco" (portfolio.layout): não há carrossel/grade clássicos na página
+  const coverObsV = vTrack && lazyCover(vTrack, '0px 1200px');
+  const coverObsH = hGrid && lazyCover(null, '600px 0px');
+  if (vTrack && hGrid) {
   videos.forEach(v=>{
     const fig = buildCard(v);
     if (fig) mountCard(fig, v.formato === 'vertical' ? vTrack : hGrid);
@@ -1192,16 +1195,180 @@
     const card = vTrack.querySelector('.vcard');
     return card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(vTrack).columnGap || 14) : vTrack.clientWidth;
   }
-  function updateArrows(){
+  updateArrows = ()=>{
     const max = vTrack.scrollWidth - vTrack.clientWidth - 2;
     vPrev.disabled = vTrack.scrollLeft <= 2;
     vNext.disabled = vTrack.scrollLeft >= max;
-  }
+  };
   vPrev.addEventListener('click', ()=>vTrack.scrollBy({left:-stepSize(),behavior:'smooth'}));
   vNext.addEventListener('click', ()=>vTrack.scrollBy({left: stepSize(),behavior:'smooth'}));
   vTrack.addEventListener('scroll', updateArrows, {passive:true});
   window.addEventListener('resize', updateArrows);
   updateArrows();
+  }
+
+  // ════════════════════════════════════════════════
+  //  PALCO — verticais em palco 3D + horizontais em player com lista (igual a /videos)
+  // ════════════════════════════════════════════════
+  const pvStage = document.getElementById('pv-stage');
+  if (pvStage) (function(){
+    const $id = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const two = n => String(n).padStart(2,'0');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const LIST = videos.map(v => ({...v, id: ytId(v.url), vert: v.formato === 'vertical'})).filter(v => v.id);
+    const firstOk = async (id, names) => { for (const n of names) { const ok = await loadImg(thumb(id, n)); if (ok) return ok; } return null; };
+    const covers = new Map(), framesC = new Map();
+    const cover = v => {
+      if (!covers.has(v.id)) {
+        const names = v.vert ? ['oar2','maxres1','sddefault','hqdefault'] : ['maxresdefault','sddefault','hqdefault'];
+        if (v.capa) names.unshift(v.capa);
+        covers.set(v.id, firstOk(v.id, names));
+      }
+      return covers.get(v.id);
+    };
+    const frames = v => {
+      if (!framesC.has(v.id)) framesC.set(v.id, Promise.all([1,2,3].map(n => firstOk(v.id, ['maxres'+n,'sd'+n,'hq'+n]))).then(l => l.filter(Boolean)));
+      return framesC.get(v.id);
+    };
+    const embed = v => `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1&vq=hd1080" title="${esc(v.legenda || 'Vídeo HUP Creative')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    // Só um vídeo tocando por vez
+    let stopCurrent = null;
+    const claim = stop => { if (stopCurrent && stopCurrent !== stop) stopCurrent(); stopCurrent = stop; };
+
+    /* Verticais */
+    const V = LIST.filter(v => v.vert);
+    if (!V.length) $id('pv-v-block').hidden = true;
+    let cur = 0, timer = null, dragX = null, dragMoved = false, visible = false;
+    const cards = V.map((v, i) => {
+      const c = document.createElement('div');
+      c.className = 'pv-fc'; c.tabIndex = -1; c.setAttribute('role','button');
+      c.setAttribute('aria-label', 'Assistir: ' + (v.legenda || 'vídeo'));
+      c.innerHTML = `<img class="pv-cover" alt=""><img class="pv-frame" alt=""><div class="pv-grad"></div>
+        <div class="pv-cap"><small>${esc(v.categoria || 'Vertical')}</small>${esc(v.legenda || '')}</div>
+        <span class="pv-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12z" fill="#00CFFF"/></svg></span>`;
+      c._load = () => { if (c._loaded) return; c._loaded = true; cover(v).then(src => { if (src) c.querySelector('.pv-cover').src = src; }); };
+      c.addEventListener('click', () => { if (dragMoved) return; i === cur ? playCenter() : go(i); });
+      c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); i === cur ? playCenter() : go(i); } });
+      pvStage.appendChild(c);
+      return c;
+    });
+    const ticks = V.map((v, i) => {
+      const t = document.createElement('button');
+      t.type = 'button'; t.className = 'pv-tick'; t.setAttribute('aria-label', 'Ir para ' + (v.legenda || 'vídeo ' + (i + 1)));
+      t.addEventListener('click', () => go(i));
+      $id('pv-ticks').appendChild(t);
+      return t;
+    });
+    function layout(){
+      const n = V.length; if (!n) return;
+      const w = cards[0].offsetWidth || 300;
+      const sp = w * (innerWidth < 700 ? .56 : .68);
+      cards.forEach((c, i) => {
+        let d = i - cur;
+        if (d > n / 2) d -= n;
+        if (d < -n / 2) d += n;
+        const a = Math.abs(d);
+        c.style.transform = `translate(-50%,-50%) translateX(${d * sp}px) translateZ(${-a * 60}px) rotateY(${-Math.sign(d) * Math.min(a, 2) * 16}deg) scale(${1 - Math.min(a, 3) * .1})`;
+        c.style.zIndex = 100 - a;
+        c.style.opacity = a > 2.5 ? 0 : 1;
+        c.style.pointerEvents = a > 2 ? 'none' : '';
+        c.classList.toggle('is-center', d === 0);
+        c.tabIndex = d === 0 ? 0 : -1;
+        if (a <= 3) c._load();
+      });
+      ticks.forEach((t, i) => t.classList.toggle('on', i === cur));
+      $id('pv-idx').innerHTML = `${two(cur + 1)}<small> / ${two(n)}</small>`;
+      $id('pv-title').textContent = V[cur].legenda || '';
+      $id('pv-cat').textContent = V[cur].categoria || '';
+    }
+    function stopPrev(){ clearInterval(timer); timer = null; cards.forEach(c => c.querySelector('.pv-frame').classList.remove('on')); }
+    function startPrev(){
+      stopPrev();
+      if (reduce || !V.length) return;
+      const c = cards[cur], f = c.querySelector('.pv-frame');
+      frames(V[cur]).then(list => {
+        if (!list.length || cards[cur] !== c || c.classList.contains('is-playing')) return;
+        let k = 0;
+        timer = setInterval(() => {
+          f.classList.remove('on');
+          setTimeout(() => { f.src = list[k++ % list.length]; f.onload = () => f.classList.add('on'); }, 400);
+        }, 1300);
+      });
+    }
+    function resetCard(c){ const f = c.querySelector('iframe'); if (f) f.remove(); c.classList.remove('is-playing'); }
+    function playCenter(){
+      const c = cards[cur];
+      if (c.classList.contains('is-playing')) return;
+      stopPrev();
+      claim(() => resetCard(c));
+      c.classList.add('is-playing');
+      c.insertAdjacentHTML('beforeend', embed(V[cur]));
+    }
+    function go(i){
+      const n = V.length; if (!n) return;
+      if (cards[cur].classList.contains('is-playing')) resetCard(cards[cur]);
+      cur = (i + n) % n;
+      layout();
+      if (visible) startPrev();
+    }
+    $id('pv-prev').addEventListener('click', () => go(cur - 1));
+    $id('pv-next').addEventListener('click', () => go(cur + 1));
+    pvStage.addEventListener('pointerdown', e => { dragX = e.clientX; dragMoved = false; });
+    pvStage.addEventListener('pointermove', e => { if (dragX !== null && Math.abs(e.clientX - dragX) > 10) dragMoved = true; });
+    addEventListener('pointerup', e => {
+      if (dragX === null) return;
+      const dx = e.clientX - dragX; dragX = null;
+      if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+      setTimeout(() => { dragMoved = false; }, 0);
+    });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? startPrev() : stopPrev(); }, {threshold:.35}).observe(pvStage);
+    addEventListener('keydown', e => {
+      if (!visible || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName)) return;
+      if (e.key === 'ArrowRight') go(cur + 1);
+      if (e.key === 'ArrowLeft')  go(cur - 1);
+    });
+
+    /* Horizontais */
+    const H = LIST.filter(v => !v.vert);
+    if (!H.length) $id('pv-h-block').hidden = true;
+    const cin = $id('pv-cin'), cinImg = $id('pv-cin-img'), list = $id('pv-list');
+    let hCur = 0;
+    const items = H.map((v, i) => {
+      const li = document.createElement('li');
+      li.className = 'pv-item'; li.tabIndex = 0; li.setAttribute('role','button');
+      li.innerHTML = `<span class="pv-n">${two(i + 1)}</span><div class="pv-th"><img alt="" loading="lazy" src="${thumb(v.id,'mqdefault')}"></div>
+        <div><p class="pv-t">${esc(v.legenda || '')}</p><p class="pv-c">${esc(v.categoria || '')}</p></div>`;
+      const pick = () => { selectH(i); playH(); };
+      li.addEventListener('click', pick);
+      li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+      list.appendChild(li);
+      return li;
+    });
+    function resetH(){ const f = cin.querySelector('iframe'); if (f) f.remove(); cin.classList.remove('is-playing'); }
+    function selectH(i){
+      resetH();
+      hCur = i;
+      const v = H[i];
+      items.forEach((li, k) => li.classList.toggle('on', k === i));
+      $id('pv-cin-title').textContent = v.legenda || '';
+      $id('pv-cin-cat').textContent = `${two(i + 1)} · ${v.categoria || ''}`;
+      cinImg.style.opacity = 0;
+      cover(v).then(src => { if (src && hCur === i) { cinImg.src = src; cinImg.onload = () => { cinImg.style.opacity = 1; }; } });
+    }
+    function playH(){
+      if (cin.classList.contains('is-playing')) return;
+      claim(resetH);
+      cin.classList.add('is-playing');
+      cin.insertAdjacentHTML('beforeend', embed(H[hCur]));
+    }
+    const fitList = () => { list.style.maxHeight = innerWidth > 900 ? cin.offsetHeight + 'px' : ''; };
+    cin.addEventListener('click', playH);
+    cin.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playH(); } });
+    addEventListener('resize', () => { layout(); fitList(); });
+    layout(); fitList();
+    if (H.length) selectH(0);
+  })();
 
   // ════════════════════════════════════════════════
   //  FOTOGRAFIA — ticker montado via JS (cada foto 1x no HTML; o clone do loop é gerado aqui)
