@@ -313,6 +313,20 @@
     .team-name{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.02rem;color:#fff;text-decoration:none;}
     a.team-name:hover{color:var(--cyan);}
     .team-role{font-size:.82rem;color:#999;line-height:1.45;}
+    /* budget.highlight: card de destaque acima da tabela (ex.: "2 câmeras no padrão") */
+    .hl{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.6rem;align-items:center;margin-bottom:1.25rem;padding:1.5rem 1.75rem;border-radius:8px;overflow:hidden;
+        background:linear-gradient(120deg,rgba(20,0,255,.28),rgba(20,0,255,.06) 45%,rgba(0,207,255,.05)),#0d0d12;border:1px solid rgba(0,207,255,.35);box-shadow:0 0 40px rgba(20,0,255,.18);}
+    .hl::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 90% at 0% 50%,rgba(0,207,255,.16),transparent 70%);pointer-events:none;}
+    .hl-big{position:relative;font-family:'Poppins',sans-serif;font-weight:800;font-size:clamp(3.6rem,7vw,5.2rem);line-height:.85;color:#fff;text-shadow:0 0 30px rgba(0,207,255,.55);}
+    .hl-body{position:relative;min-width:0;}
+    .hl-tag{display:flex;align-items:center;gap:.5rem;margin:0 0 .45rem;font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);}
+    .hl-title{margin:0;font-family:'Poppins',sans-serif;font-weight:700;font-size:clamp(1.1rem,2.2vw,1.4rem);line-height:1.2;}
+    .hl-text{margin:.45rem 0 0;font-size:.86rem;line-height:1.6;color:#a5a5a5;max-width:560px;}
+    .hl-points{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin:.85rem 0 0;padding:0;}
+    .hl-points li{font-size:.7rem;font-weight:700;letter-spacing:.06em;color:#dcdcdc;border:1px solid rgba(255,255,255,.14);background:rgba(10,10,10,.45);padding:.35rem .65rem;border-radius:999px;}
+    @media(max-width:560px){.hl{grid-template-columns:1fr;gap:.75rem;padding:1.3rem 1.25rem;}}
+    .b-badge{display:flex;width:fit-content;align-items:center;gap:.4rem;margin-top:.5rem;font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--blue);padding:.3rem .6rem;border-radius:999px;box-shadow:0 0 16px rgba(20,0,255,.55);white-space:nowrap;}
+    .b-badge .hero-badge-dot{background:var(--cyan);}
     .budget-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:2rem;align-items:start;}
     @media(max-width:1000px){.budget-layout{grid-template-columns:1fr;}}
     .btable{border:1px solid #1e1e1e;background:#0d0d0d;}
@@ -574,6 +588,19 @@
 
     <div class="budget-layout">
       <div class="budget-main">
+      <% const _hl = proposal.budget.highlight; if (_hl) { %>
+      <div class="hl reveal">
+        <div class="hl-big" aria-hidden="true"><%= _hl.big %></div>
+        <div class="hl-body">
+          <p class="hl-tag"><span class="hero-badge-dot"></span><%= _hl.tag || 'Destaque' %></p>
+          <p class="hl-title"><%= _hl.title %></p>
+          <% if (_hl.text) { %><p class="hl-text"><%= _hl.text %></p><% } %>
+          <% if (_hl.points && _hl.points.length) { %>
+          <ul class="hl-points"><% _hl.points.forEach(p=>{ %><li><%= p %></li><% }) %></ul>
+          <% } %>
+        </div>
+      </div>
+      <% } %>
       <div class="btable reveal" role="table" aria-label="<%= _labels.budgetTitle %>">
         <div class="brow brow--head" role="row">
           <span role="columnheader">Item</span><span role="columnheader">Descrição</span><span role="columnheader" class="b-value">Valor</span><span role="columnheader" class="b-status">Status</span>
@@ -582,7 +609,7 @@
           <div class="brow--group" role="row"><span role="cell"><%= g.name %></span></div>
           <% g.items.forEach(it=>{ %>
             <div class="brow<%= (!it.fixed && !it.on) ? ' off' : '' %>" role="row" data-item="<%= it.id %>">
-              <span class="b-name" role="cell"><%= it.name %></span>
+              <span class="b-name" role="cell"><%= it.name %><% if (it.badge) { %> <span class="b-badge"><span class="hero-badge-dot"></span><%= it.badge %></span><% } %></span>
               <span class="b-desc" role="cell"><%- it.desc %></span>
               <span class="b-value" role="cell"<% if (!it.hideValue) { %> data-money="<%= it.value %>"<% } %>></span>
               <span class="b-status" role="cell">

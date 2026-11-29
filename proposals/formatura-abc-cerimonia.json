@@ -1,0 +1,217 @@
+{
+  "slug": "formatura-abc-cerimonia",
+  "token": "formatura-abc-cerimonia-2026",
+  "type": "serie",
+  "pdfLayout": "classico",
+  "pdf": {
+    "subtitle": "Audiovisual",
+    "date": "Nov, 2026",
+    "infos": [
+      "Esse orçamento contempla captação apenas da cerimônia de formatura, no domingo (13/12), das 8h30 às 12h.",
+      "Este orçamento contempla 02 câmeras, cada uma com 01 filmmaker, + assistente de gravação.",
+      "O prazo para entrega do material editado é de até 7 dias corridos após o evento.",
+      "Pagamento: 50% na confirmação da data e 50% na entrega, via Pix ou boleto.",
+      "Validade da proposta: 03/12/2026."
+    ]
+  },
+  "serviceType": "Produção Audiovisual",
+  "pageTitle": "Proposta HUP Creative | Formatura do ABC · Cerimônia",
+  "pdfTitle": "Orcamento-HUP-Formatura-ABC-Cerimonia",
+  "client": {
+    "contacts": [
+      "ABC"
+    ],
+    "company": "Formatura do ABC"
+  },
+  "expiresAt": "2026-12-03",
+  "heroTitle": "Formatura do ABC",
+  "heroSubtitle": "Cobertura em vídeo da cerimônia de formatura com 2 câmeras · 13 de dezembro, das 8h30 às 12h",
+  "aboutLast": "Na HUP, a captação e a edição ficam com a mesma direção. Filmamos a cerimônia do começo ao fim, com duas câmeras, e entregamos o vídeo pronto para publicar.",
+  "services": [
+    "Produção Audiovisual",
+    "Cobertura de Eventos",
+    "Edição e Finalização",
+    "Fotografia",
+    "Criação de Conteúdo",
+    "Direção de Arte para Redes Sociais",
+    "Gestão de Redes Sociais",
+    "Planejamento On e Off",
+    "Identidade Visual",
+    "Experiência de Marca"
+  ],
+  "project": {
+    "hello": "Olá, equipe da Formatura do ABC!",
+    "next": "Logo abaixo está o orçamento da cerimônia, com duas câmeras já incluídas: R$ 2.300.",
+    "text": "Esta opção foca só na cerimônia de formatura, das 8h30 às 12h. São duas câmeras filmando ao mesmo tempo: uma no palco, para cada formando que recebe o diploma, e outra na plateia, para as reações das famílias. Tudo vira um vídeo vertical de até 2 minutos, com ritmo, emoção e trilha, pronto para circular nas redes da turma, das famílias e da instituição.",
+    "cards": [
+      {
+        "big": "13/12",
+        "label": "domingo, data da formatura"
+      },
+      {
+        "big": "2",
+        "label": "câmeras filmando ao mesmo tempo"
+      },
+      {
+        "big": "2min",
+        "label": "de vídeo vertical, pronto para Reels, Stories e TikTok"
+      }
+    ]
+  },
+  "budget": {
+    "labels": {
+      "budgetTag": "Investimento",
+      "budgetTitle": "Orçamento da cerimônia",
+      "total": "Total",
+      "delivTag": "Na entrega",
+      "delivTitle": "Entregáveis",
+      "items": "Itens",
+      "approve": "o orçamento da cerimônia da"
+    },
+    "team": [
+      {
+        "name": "José",
+        "role": "HUP Creative · filmmaker, câmera 1: palco e entrega dos diplomas; edita o vídeo",
+        "short": "HUP Creative, câmera 1 e edição"
+      },
+      {
+        "name": "2º filmmaker",
+        "role": "HUP Creative · câmera 2: plateia, famílias e reações",
+        "short": "HUP Creative, câmera 2"
+      },
+      {
+        "name": "Assistente",
+        "role": "Assistente de gravação: apoio com equipamento, luz e áudio",
+        "short": "Assistente de gravação"
+      }
+    ],
+    "paymentNote": "Pagamento: 50% na confirmação da data e 50% na entrega. Pix ou boleto.",
+    "groups": [
+      {
+        "name": "Captação",
+        "items": [
+          {
+            "id": "cobertura",
+            "name": "Filmagem da cerimônia com 2 câmeras (8h30 às 12h)",
+            "badge": "2 câmeras inclusas",
+            "desc": "Duas câmeras 4K, cada uma com filmmaker, mais assistente de gravação, no domingo, 13/12, das 8h30 às 12h. Microfone, iluminação, gimbal estabilizador e suporte geral.",
+            "short": "2 câmeras 4K com 2 filmmakers + assistente de gravação, das 8h30 às 12h, com microfone, iluminação e gimbal.",
+            "value": 2300,
+            "fixed": true,
+            "hideValue": true,
+            "bullets": [
+              "02 câmeras 4K, cada uma com 01 filmmaker",
+              "Assistente de gravação",
+              "Microfone + iluminação + gimbal estabilizador"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Pós-produção",
+        "items": [
+          {
+            "id": "edicao",
+            "name": "Edição de 01 vídeo vertical de até 2 min",
+            "desc": "Seleção dos melhores momentos, edição dinâmica em ritmo de aftermovie, tratamento de luz e cor, trilha sonora com direito de uso em redes sociais, textos e encerramento com o nome da turma.",
+            "short": "Melhores momentos, ritmo de aftermovie, luz e cor, trilha licenciada para redes, textos e nome da turma.",
+            "value": 0,
+            "fixed": true,
+            "hideValue": true,
+            "bullets": [
+              "Seleção dos melhores momentos do evento;",
+              "Tratamento de luz e cor;",
+              "Aquisição de trilha sonora com direito de uso reservado em redes sociais;",
+              "Edição dinâmica em formato vertical (9:16), com textos e encerramento com o nome da turma."
+            ]
+          }
+        ]
+      }
+    ],
+    "highlight": {
+      "big": "2",
+      "tag": "Incluso no padrão",
+      "title": "Duas câmeras durante toda a cerimônia",
+      "text": "Enquanto uma câmera acompanha o palco e a entrega de cada diploma, a outra fica nas reações da plateia e das famílias. Na edição, os dois ângulos se alternam e nenhum momento importante fica de fora.",
+      "points": [
+        "Palco e plateia ao mesmo tempo",
+        "2 filmmakers + assistente",
+        "Sem custo extra"
+      ]
+    }
+  },
+  "equipment": [
+    "2 câmeras 4K, uma com cada filmmaker (Sony Cinema Line FX2 como câmera principal)",
+    "Kit de microfones lapela Hollyland",
+    "Gravador profissional Zoom H5",
+    "Gimbal estabilizador para câmera",
+    "1 LED tocha 60W com difusores",
+    "1 LED tocha 100W com difusores",
+    "1 LED bastão RGBW",
+    "2 tripés hidráulicos para câmera"
+  ],
+  "editing": [
+    "Seleção dos melhores momentos: chegada, cerimônia, entrega dos diplomas e homenagens",
+    "Montagem alternando os dois ângulos, palco e plateia, em ritmo de aftermovie",
+    "Tratamento de cor e áudio, com trechos dos discursos quando fizer sentido",
+    "Trilha sonora licenciada para redes sociais, textos e encerramento com o nome da turma"
+  ],
+  "deliverables": [
+    "1 vídeo vertical (9:16) de até 2 minutos, para Reels, Stories e TikTok",
+    "Textos na tela e encerramento com o nome da turma e a data",
+    "Arquivo final em alta resolução no Google Drive"
+  ],
+  "conditions": [
+    "Validade da proposta: 03/12/2026",
+    "Pagamento: 50% na confirmação da data de captação e 50% na entrega, via Pix ou boleto",
+    "Captação: apenas a cerimônia de formatura, no domingo, 13/12, das 8h30 às 12h. Horas extras são orçadas à parte",
+    "Equipe: 02 câmeras, cada uma com 01 filmmaker, + assistente de gravação",
+    "Prazo: o vídeo editado é entregue em até 7 dias corridos após o evento",
+    "Ajustes: 2 rodadas de ajuste. Ajustes extras são orçados à parte",
+    "Por conta da organização: acesso ao local, autorizações de gravação e de uso de imagem dos formandos e convidados",
+    "Uso do vídeo: trilha licenciada para redes sociais. Outros usos, como TV ou telão, são combinados à parte"
+  ],
+  "portfolio": {
+    "afterBudget": true,
+    "layout": "palco",
+    "label": "Portfólio",
+    "title": "Eventos que filmamos",
+    "heading": "Audiovisual",
+    "desc": "Eventos, festas e momentos que não se repetem, filmados e editados pela HUP. Dê o play para ver.",
+    "verticalTitle": "Vídeos verticais",
+    "horizontalTitle": "Aftermovies e coberturas",
+    "link": {
+      "url": "https://proposta.hup.com.br/videos",
+      "tag": "Quer ver mais?",
+      "title": "Portfólio completo de vídeo da HUP",
+      "text": "Campanhas, institucionais, eventos e conteúdo para redes, todos num lugar só.",
+      "label": "Ver portfólio completo"
+    }
+  },
+  "hidePhotos": true,
+  "videosOnly": [
+    "u6Y3d54TuG8",
+    "jax021vPiQo",
+    "kX5fHwjk5RQ",
+    "sDXe3dnhD3c",
+    "SkAdlKkRb3M",
+    "51ztcsH3r10",
+    "0PV_sguaDbM",
+    "yK6jrK6y7bI",
+    "TdFaaClcZLY",
+    "DcJEqYu_nCQ",
+    "aoCaJO2HoGs",
+    "uvgDY2hLwYo",
+    "okfeetSg9MU",
+    "M89L-h3klVo",
+    "ZJwMsPCFe9M",
+    "O9G-8uOecrs",
+    "h9M4a8a-BRw"
+  ],
+  "cta": {
+    "meetingLink": "https://wa.me/5571993386304",
+    "approveWhatsapp": "https://wa.me/5571993386304",
+    "whatsapp": "71 9 9338-6304",
+    "email": "jose@hup.com.br"
+  }
+}

@@ -223,6 +223,11 @@ A lista fica em `videos.json` (raiz) e é usada pelas propostas `serie` e pela p
 
 ---
 
+## Destaques no orçamento (serie)
+
+- `"budget": { "highlight": { "big": "2", "tag", "title", "text", "points": [...] } }` mostra um card de destaque acima da tabela do orçamento (ex.: "2 câmeras no padrão").
+- Num item do orçamento, `"badge": "2 câmeras inclusas"` mostra um selo azul abaixo do nome.
+
 ## Sincronizar assets (imagens do portfólio)
 
 As imagens ficam num volume persistente no VPS — **não são** rebuiltadas no deploy.
@@ -246,6 +251,7 @@ Para atualizar fotos novas:
 | `davi-castillo` | serie (vídeo único, sem `budget.episodes`, captação à escolha) | Davi Castillo | `davi-castillo-2026` |
 | `matheus-cohim` | serie (pacotes 4/6/8 vídeos com teleprompter; edição opcional com `valueBy` por pacote) | Matheus Cohim | `matheus-cohim-2026` |
 | `formatura-abc` | serie (cobertura de evento, câmera extra opcional, portfólio logo após o orçamento) | Formatura do ABC | `formatura-abc-2026` |
+| `formatura-abc-cerimonia` | serie (opção só da cerimônia, 8h30–12h, 2 câmeras no padrão com destaque, R$ 2.300) | Formatura do ABC | `formatura-abc-cerimonia-2026` |
 | `bahia-noticias` | serie (meia diária 03/12/2026 + edição + brutas; drone opcional) | Bahia Notícias | `bahia-noticias-dez-2026` |
 
 ---
