@@ -360,7 +360,7 @@
     <div class="hero-item hero-meta">
       <span style="color:#ccc;font-weight:500;letter-spacing:.04em;"><%= proposal.client.contact %></span>
       <span class="hero-meta-sep"></span>
-      <span style="color:#888;">Emitida em <span id="emission-date" style="color:#bbb;"></span></span>
+      <span style="color:#888;">Emitida em <span id="emission-date" style="color:#bbb;"><%= proposal.issuedAt ? proposal.issuedAt.split('-').reverse().join('/') : '' %></span></span>
       <span class="hero-meta-sep"></span>
       <span style="color:#888;">Válida até <span style="color:#bbb;"><%= proposal.expiresAt %></span></span>
     </div>
@@ -860,7 +860,7 @@
   // ── Data de emissão ────────────────────────────
   (function(){
     const el = document.getElementById('emission-date');
-    if(!el) return;
+    if(!el || el.textContent) return; // issuedAt no JSON fixa a data
     el.textContent = new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'});
   })();
 
