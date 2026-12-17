@@ -16,16 +16,16 @@
     ]
   },
   "serviceType": "Audiovisual Institucional",
-  "pageTitle": "Proposta HUP Creative | Delmar",
-  "pdfTitle": "Orcamento-HUP-Delmar-Institucional-Fim-de-Ano",
+  "pageTitle": "Proposta HUP Creative | Del Mar",
+  "pdfTitle": "Orcamento-HUP-Del-Mar-Institucional-Fim-de-Ano",
   "client": {
     "contacts": [
-      "Delmar"
+      "Tita"
     ],
-    "company": "Delmar"
+    "company": "Del Mar"
   },
   "expiresAt": "2026-12-24",
-  "heroTitle": "Delmar",
+  "heroTitle": "Del Mar",
   "heroSubtitle": "Audiovisual institucional de fim de ano · reel em 4K com motion graphics",
   "aboutLast": "Na HUP, a captação e a edição ficam com a mesma direção. Gravamos, editamos e entregamos o vídeo pronto para publicar.",
   "videosFirst": [
@@ -53,7 +53,7 @@
     "Experiência de Marca"
   ],
   "project": {
-    "hello": "Olá, equipe Delmar!",
+    "hello": "Olá, Tita!",
     "next": "Logo abaixo está o orçamento: duas visitas de captação e a edição do reel, num total de R$ 800.",
     "text": "Um audiovisual institucional para fechar o ano. São duas visitas de captação, uma no sábado, de 1h30, e outra no domingo, de 3h. Com esse material, editamos um reel com tratamento de imagens, elementos visuais, motion graphics e legendas, entregue em 4K.",
     "cards": [
@@ -186,5 +186,6 @@
       "text": "Campanhas, institucionais, eventos e conteúdo para redes, todos num lugar só.",
       "label": "Ver portfólio completo"
     }
-  }
+  },
+  "heroTitleBig": true
 }

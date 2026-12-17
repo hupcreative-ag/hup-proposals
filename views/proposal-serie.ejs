@@ -73,6 +73,8 @@
     .hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);flex-shrink:0;animation:dot-pulse 2s ease-in-out infinite;}
     @keyframes dot-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.65)}}
     .hero-main-title{font-family:'Poppins',sans-serif;font-size:clamp(3rem,8.5vw,7rem);font-weight:800;line-height:1.02;text-align:center;margin:0 0 1.5rem;width:100%;color:#fff;letter-spacing:-.02em;}
+    /* heroTitleBig: títulos curtos ficam maiores no celular */
+    .hero-main-title--big{font-size:clamp(3.75rem,14vw,7rem);}
     .hero-main-title em{font-style:italic;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;padding-right:.08em;}
     .hero-subtitle{font-size:clamp(1rem,2vw,1.25rem);color:#777;line-height:1.6;margin:0 0 2.5rem;text-align:center;letter-spacing:.02em;}
     .hero-scroll-btn{display:inline-flex;align-items:center;gap:.55rem;padding:.6rem 1.4rem;border:1px solid #252525;border-radius:999px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#484848;background:transparent;cursor:pointer;font-family:inherit;transition:border-color 300ms,color 300ms,transform 300ms;}
@@ -547,7 +549,7 @@
       const _tw = proposal.heroTitle.split(' ');
       const _tLast = _tw.pop();
     %>
-    <h1 class="hero-item hero-main-title"><%= _tw.join(' ') %> <em><%= _tLast %></em></h1>
+    <h1 class="hero-item hero-main-title<%= proposal.heroTitleBig ? ' hero-main-title--big' : '' %>"><%= _tw.join(' ') %> <em><%= _tLast %></em></h1>
     <p class="hero-item hero-subtitle"><%= proposal.heroSubtitle %></p>
     <button class="hero-item hero-scroll-btn" onclick="window.scrollBy({top:window.innerHeight*.85,behavior:'smooth'})">
       Role para ver
