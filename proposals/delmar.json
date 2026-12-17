@@ -1,0 +1,190 @@
+{
+  "slug": "delmar",
+  "token": "delmar-2026",
+  "type": "serie",
+  "pdfLayout": "classico",
+  "pdf": {
+    "subtitle": "Audiovisual institucional",
+    "date": "Dez, 2026",
+    "number": "1",
+    "infos": [
+      "Esse orçamento contempla 02 visitas de captação: sábado, com duração de 1h30, e domingo, com duração de 3h.",
+      "Este orçamento contempla a edição de 01 reel institucional de fim de ano, em qualidade 4K.",
+      "A edição inclui tratamento de imagens, inserção de elementos visuais, motion graphics e legendas.",
+      "Pagamento: 50% na confirmação das datas e 50% na entrega, via Pix ou boleto.",
+      "Validade da proposta: 24/12/2026."
+    ]
+  },
+  "serviceType": "Audiovisual Institucional",
+  "pageTitle": "Proposta HUP Creative | Delmar",
+  "pdfTitle": "Orcamento-HUP-Delmar-Institucional-Fim-de-Ano",
+  "client": {
+    "contacts": [
+      "Delmar"
+    ],
+    "company": "Delmar"
+  },
+  "expiresAt": "2026-12-24",
+  "heroTitle": "Delmar",
+  "heroSubtitle": "Audiovisual institucional de fim de ano · reel em 4K com motion graphics",
+  "aboutLast": "Na HUP, a captação e a edição ficam com a mesma direção. Gravamos, editamos e entregamos o vídeo pronto para publicar.",
+  "videosFirst": [
+    "i-JN6owarLc",
+    "qfaLmZWwa-w",
+    "jax021vPiQo",
+    "saKhSR6Wolc",
+    "51ztcsH3r10",
+    "hE56CNAdHuE",
+    "Sd2sb1EdnDw",
+    "5CYeXQE6Uqo",
+    "jgF8O7k7owM",
+    "Y5jq7w22POc"
+  ],
+  "services": [
+    "Produção Audiovisual",
+    "Vídeo Institucional",
+    "Edição e Finalização",
+    "Motion Graphics",
+    "Fotografia",
+    "Criação de Conteúdo",
+    "Direção de Arte para Redes Sociais",
+    "Gestão de Redes Sociais",
+    "Identidade Visual",
+    "Experiência de Marca"
+  ],
+  "project": {
+    "hello": "Olá, equipe Delmar!",
+    "next": "Logo abaixo está o orçamento: duas visitas de captação e a edição do reel, num total de R$ 800.",
+    "text": "Um audiovisual institucional para fechar o ano. São duas visitas de captação, uma no sábado, de 1h30, e outra no domingo, de 3h. Com esse material, editamos um reel com tratamento de imagens, elementos visuais, motion graphics e legendas, entregue em 4K.",
+    "cards": [
+      {
+        "big": "2",
+        "label": "visitas de captação: sábado (1h30) e domingo (3h)"
+      },
+      {
+        "big": "1",
+        "label": "reel institucional de fim de ano"
+      },
+      {
+        "big": "4K",
+        "label": "de qualidade, com motion graphics e legendas"
+      }
+    ]
+  },
+  "budget": {
+    "labels": {
+      "budgetTag": "Investimento",
+      "budgetTitle": "Orçamento do audiovisual",
+      "total": "Total",
+      "delivTag": "Na entrega",
+      "delivTitle": "Entregáveis",
+      "items": "Itens",
+      "approve": "o orçamento do audiovisual institucional para"
+    },
+    "team": [
+      {
+        "name": "José",
+        "role": "HUP Creative · filmmaker: grava e edita o reel",
+        "short": "HUP Creative, captação e edição"
+      }
+    ],
+    "paymentNote": "Pagamento: 50% na confirmação das datas e 50% na entrega. Pix ou boleto.",
+    "groups": [
+      {
+        "name": "Captação",
+        "items": [
+          {
+            "id": "visita-sabado",
+            "name": "Visita de captação · sábado (1h30)",
+            "desc": "Filmmaker por 1h30 no sábado, com câmera 4K, microfone, iluminação, gimbal estabilizador e suporte geral.",
+            "short": "Filmmaker por 1h30 no sábado, com câmera 4K, microfone, iluminação e gimbal.",
+            "value": 250,
+            "fixed": true,
+            "bullets": [
+              "Duração: 1h30",
+              "Câmera 4K + microfone + iluminação",
+              "Gimbal estabilizador + suporte geral"
+            ]
+          },
+          {
+            "id": "visita-domingo",
+            "name": "Visita de captação · domingo (3h)",
+            "desc": "Filmmaker por 3h no domingo, com câmera 4K, microfone, iluminação, gimbal estabilizador e suporte geral.",
+            "short": "Filmmaker por 3h no domingo, com câmera 4K, microfone, iluminação e gimbal.",
+            "value": 400,
+            "fixed": true,
+            "bullets": [
+              "Duração: 3h",
+              "Câmera 4K + microfone + iluminação",
+              "Gimbal estabilizador + suporte geral"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Pós-produção",
+        "items": [
+          {
+            "id": "edicao",
+            "name": "Edição de 01 reel institucional",
+            "desc": "Edição das imagens das duas visitas, com inserção de elementos visuais, motion graphics e legendas. Finalização em qualidade 4K.",
+            "short": "Edição de imagens, elementos visuais, motion graphics, legendas e finalização em 4K.",
+            "value": 150,
+            "fixed": true,
+            "bullets": [
+              "Edição de imagens;",
+              "Inserção de elementos visuais;",
+              "Motion graphics;",
+              "Legendas;",
+              "Finalização em qualidade 4K."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "equipment": [
+    "1 câmera Sony Cinema Line FX2 (4K)",
+    "Kit de microfones lapela Hollyland",
+    "Gravador profissional Zoom H5",
+    "Gimbal estabilizador para câmera",
+    "1 LED tocha 60W com difusores",
+    "1 LED tocha 100W com difusores",
+    "1 LED bastão RGBW",
+    "Tripés hidráulicos de suporte"
+  ],
+  "editing": [
+    "Edição de imagens das duas visitas",
+    "Inserção de elementos visuais",
+    "Motion graphics",
+    "Legendas",
+    "Finalização em qualidade 4K"
+  ],
+  "deliverables": [
+    "1 reel institucional de fim de ano, vertical (9:16), para Reels, Stories e TikTok",
+    "Motion graphics, elementos visuais e legendas aplicados",
+    "Arquivo final em 4K, organizado no Google Drive"
+  ],
+  "conditions": [
+    "Validade da proposta: 24/12/2026",
+    "Pagamento: 50% na confirmação das datas de captação e 50% na entrega, via Pix ou boleto",
+    "Captação: 02 visitas, no sábado (1h30) e no domingo (3h), com datas a definir. Horas extras são orçadas à parte",
+    "Equipe: 01 filmmaker com 01 câmera 4K",
+    "Ajustes: 2 rodadas de ajuste. Ajustes extras são orçados à parte"
+  ],
+  "cta": {
+    "meetingLink": "https://wa.me/5571993386304",
+    "approveWhatsapp": "https://wa.me/5571993386304",
+    "whatsapp": "71 9 9338-6304",
+    "email": "jose@hup.com.br"
+  },
+  "portfolio": {
+    "link": {
+      "url": "https://proposta.hup.com.br/videos",
+      "tag": "Quer ver mais?",
+      "title": "Portfólio completo de vídeo da HUP",
+      "text": "Campanhas, institucionais, eventos e conteúdo para redes, todos num lugar só.",
+      "label": "Ver portfólio completo"
+    }
+  }
+}
