@@ -54,7 +54,7 @@
   ],
   "project": {
     "hello": "Olá, Tita!",
-    "next": "Logo abaixo está o orçamento: duas visitas de captação e a edição do reel, num total de R$ 800.",
+    "next": "Logo abaixo está o orçamento: duas visitas de captação e a edição do reel, num total de R$ 850.",
     "text": "Um audiovisual institucional para fechar o ano. São duas visitas de captação, uma no sábado, de 1h30, e outra no domingo, de 3h. Com esse material, editamos um reel com tratamento de imagens, elementos visuais, motion graphics e legendas, entregue em 4K.",
     "cards": [
       {
@@ -129,7 +129,7 @@
             "name": "Edição de 01 reel institucional",
             "desc": "Edição das imagens das duas visitas, com inserção de elementos visuais, motion graphics e legendas. Finalização em qualidade 4K.",
             "short": "Edição de imagens, elementos visuais, motion graphics, legendas e finalização em 4K.",
-            "value": 150,
+            "value": 200,
             "fixed": true,
             "bullets": [
               "Edição de imagens;",

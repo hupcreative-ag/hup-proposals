@@ -253,7 +253,7 @@ Para atualizar fotos novas:
 | `formatura-abc` | serie (cobertura de evento, câmera extra opcional, portfólio logo após o orçamento) | Formatura do ABC | `formatura-abc-2026` |
 | `formatura-abc-cerimonia` | serie (opção só da cerimônia, 8h30–12h, 2 câmeras no padrão com destaque, R$ 2.300) | Formatura do ABC | `formatura-abc-cerimonia-2026` |
 | `bahia-noticias` | serie (meia diária 03/12/2026 + edição + brutas; drone opcional) | Bahia Notícias | `bahia-noticias-dez-2026` |
-| `delmar` | serie (institucional de fim de ano: 2 visitas sáb 1h30 R$ 250 + dom 3h R$ 400, edição de reel 4K R$ 150; total R$ 800) | Delmar | `delmar-2026` |
+| `delmar` | serie (institucional de fim de ano: 2 visitas sáb 1h30 R$ 250 + dom 3h R$ 400, edição de reel 4K R$ 200; total R$ 850) | Del Mar (Tita) | `delmar-2026` |
 
 ---
 
